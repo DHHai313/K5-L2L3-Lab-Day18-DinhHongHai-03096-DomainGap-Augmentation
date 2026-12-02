@@ -1,0 +1,15 @@
+{
+  "note": "Giảm xuống 80 ảnh synthetic ban ngày có ô tô (đã loại ảnh xe buýt/box lỗi bằng synth_exclude.txt) và lặp ảnh thật 2 lần để giảm nhiễu domain gap.",
+  "real": 2,
+  "synth": {
+    "count": 80,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

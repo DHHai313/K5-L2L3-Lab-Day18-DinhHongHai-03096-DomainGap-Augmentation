@@ -1,0 +1,32 @@
+{
+  "note": "Từ exp4, thêm augmentation offline lên ảnh synthetic: đổi màu theo ảnh train thật bằng FDA, dán thêm vật thể nhỏ (paste_car 4, paste_person 2) và đổi nhẹ độ sáng/tương phản.",
+  "real": 2,
+  "synth": {
+    "count": 80,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "mosaic": 0.8,
+    "mixup": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 4,
+    "paste_person": 2,
+    "brightness": 0.15,
+    "contrast": 0.15
+  },
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 10
+}

@@ -1,0 +1,24 @@
+{
+  "note": "Từ exp3, bật thêm augmentation nâng cao (mosaic 0.8, mixup 0.1) và tăng imgsz lên 640 với 800 bước để phát hiện tốt hơn xe và người kích thước nhỏ bị che khuất.",
+  "real": 2,
+  "synth": {
+    "count": 80,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "mosaic": 0.8,
+    "mixup": 0.1
+  },
+  "offline": {},
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 10
+}

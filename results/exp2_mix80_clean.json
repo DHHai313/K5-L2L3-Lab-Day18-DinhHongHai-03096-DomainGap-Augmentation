@@ -1,0 +1,82 @@
+{
+  "name": "exp2_mix80_clean",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giảm xuống 80 ảnh synthetic ban ngày có ô tô (đã loại ảnh xe buýt/box lỗi bằng synth_exclude.txt) và lặp ảnh thật 2 lần để giảm nhiễu domain gap.",
+    "real": 2,
+    "synth": {
+      "count": 80,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 60,
+    "synth": 80,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 176,
+  "labels": "6026b1a76c9a",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 5,
+        "fp": 6,
+        "ap50": 28.5,
+        "recall": 20.8,
+        "precision": 45.5
+      },
+      "car": {
+        "support": 103,
+        "tp": 61,
+        "fp": 15,
+        "ap50": 67.5,
+        "recall": 59.2,
+        "precision": 80.3
+      },
+      "all": {
+        "support": 127,
+        "tp": 66,
+        "fp": 21,
+        "ap50": 48.0,
+        "recall": 52.0,
+        "precision": 75.9
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 4,
+        "ap50": 99.3,
+        "recall": 96.2,
+        "precision": 86.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 4,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 84.6
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 8,
+        "ap50": 99.7,
+        "recall": 97.9,
+        "precision": 85.5
+      }
+    }
+  }
+}

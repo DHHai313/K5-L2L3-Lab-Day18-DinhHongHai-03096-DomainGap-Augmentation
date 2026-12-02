@@ -1,0 +1,23 @@
+{
+  "note": "Kết hợp ưu điểm của exp4 và exp6: giữ freeze=10 để không quên đặc trưng pretrained khi dữ liệu thật ít, bỏ mixup, tăng nhẹ lặp ảnh thật (real=3) cùng mosaic 0.8 và scale 0.5 ở imgsz 640.",
+  "real": 3,
+  "synth": {
+    "count": 80,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.5,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "mosaic": 0.8
+  },
+  "offline": {},
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 10
+}

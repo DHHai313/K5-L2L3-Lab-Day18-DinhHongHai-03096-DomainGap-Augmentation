@@ -1,0 +1,91 @@
+{
+  "name": "exp4_adv_mosaic",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp3, bật thêm augmentation nâng cao (mosaic 0.8, mixup 0.1) và tăng imgsz lên 640 với 800 bước để phát hiện tốt hơn xe và người kích thước nhỏ bị che khuất.",
+    "real": 2,
+    "synth": {
+      "count": 80,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.4,
+      "translate": 0.1,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.35,
+      "mosaic": 0.8,
+      "mixup": 0.1
+    },
+    "offline": {},
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 60,
+    "synth": 80,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 163,
+  "labels": "6026b1a76c9a",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 14,
+        "fp": 18,
+        "ap50": 46.2,
+        "recall": 58.3,
+        "precision": 43.8
+      },
+      "car": {
+        "support": 103,
+        "tp": 74,
+        "fp": 13,
+        "ap50": 81.1,
+        "recall": 71.8,
+        "precision": 85.1
+      },
+      "all": {
+        "support": 127,
+        "tp": 88,
+        "fp": 31,
+        "ap50": 63.6,
+        "recall": 69.3,
+        "precision": 73.9
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 5,
+        "ap50": 99.1,
+        "recall": 100.0,
+        "precision": 81.5
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 6,
+        "ap50": 99.5,
+        "recall": 100.0,
+        "precision": 88.9
+      }
+    }
+  }
+}

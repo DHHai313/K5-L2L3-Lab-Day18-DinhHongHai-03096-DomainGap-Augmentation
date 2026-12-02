@@ -1,0 +1,22 @@
+{
+  "note": "Giữ tập trộn sạch của exp2 và chỉ bật augmentation đơn giản (lật ngang, co giãn, dịch chuyển, chỉnh HSV) để tăng đa dạng kích thước và ánh sáng.",
+  "real": 2,
+  "synth": {
+    "count": 80,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

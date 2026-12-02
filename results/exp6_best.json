@@ -1,0 +1,90 @@
+{
+  "name": "exp6_best",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp4, tăng trọng số ảnh thật (real=4) để tránh lệch về synthetic như exp5, bỏ mixup làm mờ người nhỏ, giữ mosaic 0.5, mở khóa backbone (freeze=0) và train 1000 bước ở imgsz 640.",
+    "real": 4,
+    "synth": {
+      "count": 80,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.5,
+      "translate": 0.1,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.35,
+      "mosaic": 0.5
+    },
+    "offline": {},
+    "iterations": 1000,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 80,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 231,
+  "labels": "6026b1a76c9a",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 13,
+        "fp": 12,
+        "ap50": 49.7,
+        "recall": 54.2,
+        "precision": 52.0
+      },
+      "car": {
+        "support": 103,
+        "tp": 68,
+        "fp": 9,
+        "ap50": 76.1,
+        "recall": 66.0,
+        "precision": 88.3
+      },
+      "all": {
+        "support": 127,
+        "tp": 81,
+        "fp": 21,
+        "ap50": 62.9,
+        "recall": 63.8,
+        "precision": 79.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 0,
+        "ap50": 99.8,
+        "recall": 95.5,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 0,
+        "ap50": 99.9,
+        "recall": 97.9,
+        "precision": 100.0
+      }
+    }
+  }
+}
